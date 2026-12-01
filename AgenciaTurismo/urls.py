@@ -21,4 +21,7 @@ from core import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('agencia/', views.Turismo, name='Turismo'),
+    path('experiencias/', views.Experiencias, name='Experiencias'),
+    path("experiencias/<int:pk>/", views.Experiencia_detalle, name="Experiencia_detalle"),
+
 ]

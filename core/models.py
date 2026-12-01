@@ -15,7 +15,7 @@ class Experiencia(models.Model):
     imagen = models.URLField(max_length=500)
     fecha = models.DateField()
     duracion = models.DurationField()
-    precio = models.DecimalField(max_digits=20, decimal_places=5)
+    precio = models.DecimalField(max_digits=20, decimal_places=0)
     capacidad_max = models.PositiveIntegerField()
     estado_publicacion = models.BooleanField(default=False)
     categorias = models.ManyToManyField(Categoria, related_name="experiencias")

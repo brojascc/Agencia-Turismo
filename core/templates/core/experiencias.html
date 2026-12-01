@@ -1,15 +1,57 @@
 {% extends 'core/base.html' %}
-{% block titulo %}Agencia{% endblock %}
+{% block titulo %}Experiencias{% endblock %}
 
 {% block contenido %}
+<div class="container py-5">
 
+  <h1 class="fw-bold mb-1">Experiencias</h1>
+  <p class="text-body-secondary mb-4">Descubre Chile con nuestras experiencias guiadas.</p>
 
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for exp in Experiencias %}
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
 
+          <img src="{{ exp.imagen }}" class="card-img-top" alt="{{ exp.nombre }}"
+               style="height: 220px; object-fit: cover;">
 
+          <div class="card-body d-flex flex-column">
+            <div class="mb-2">
+              {% for categoria in exp.categorias.all %}
+                <span class="badge rounded-pill text-bg-primary">{{ categoria.nombre }}</span>
+              {% endfor %}
+            </div>
 
+            <h5 class="card-title fw-bold">{{ exp.nombre }}</h5>
 
+            <p class="text-body-secondary small mb-2">
+              <i class="bi bi-geo-alt-fill text-primary"></i> {{ exp.ubicacion }}
+            </p>
 
+            <p class="card-text">{{ exp.descripcion|truncatechars:100 }}</p>
 
+            <div class="mt-auto">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="small text-body-secondary">
+                  <i class="bi bi-calendar-event"></i> {{ exp.fecha|date:"d M Y" }}
+                </span>
+                <span class="fs-5 fw-bold text-primary">${{ exp.precio|floatformat:"0g" }}</span>
+              </div>
 
+              <a href="{% url 'Experiencia_detalle' exp.pk %}" class="btn btn-primary w-100 rounded-pill">
+                Ver detalle
+              </a>
+            </div>
+          </div>
 
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info text-center">Aún no hay experiencias publicadas.</div>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
 {% endblock %}
