@@ -6,6 +6,8 @@ from http.client import HTTPException
 from urllib.error import URLError
 from urllib.parse import urlencode
 from urllib.request import urlopen
+import ssl
+import certifi
 
 from django.utils import timezone
 
@@ -82,10 +84,12 @@ def get_weather_forecast(experiencia, hoy=None):
             "end_date": experiencia.fecha.isoformat(),
         }
     )
+
+    contexto = ssl.create_default_context(cafile=certifi.where())
     url = f"https://api.open-meteo.com/v1/forecast?{parametros}"
 
     try:
-        with urlopen(url, timeout=3) as respuesta:
+        with urlopen(url, timeout=5, context=contexto) as respuesta:
             datos = json.loads(respuesta.read())
         diario = datos["daily"]
         indice = diario["time"].index(experiencia.fecha.isoformat())
