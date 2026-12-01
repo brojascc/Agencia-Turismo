@@ -20,8 +20,10 @@ from core import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/experiencias/', views.ExperienciasAPI.as_view(), name='api_experiencias'),
+    path('api/experiencias/<int:pk>/', views.ExperienciaAPI.as_view(), name='api_experiencia_detalle'),
     path('agencia/', views.Turismo, name='Turismo'),
+    path('contacto/', views.Contacto, name='Contacto'),
     path('experiencias/', views.Experiencias, name='Experiencias'),
     path("experiencias/<int:pk>/", views.Experiencia_detalle, name="Experiencia_detalle"),
-
 ]

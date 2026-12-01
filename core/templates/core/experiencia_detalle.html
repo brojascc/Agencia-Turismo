@@ -1,5 +1,5 @@
 {% extends 'core/base.html' %}
-{% block titulo %}{{ exp.nombre }}{% endblock %}
+{% block titulo %}{{ Experiencia.nombre }}{% endblock %}
 
 {% block contenido %}
 <div class="container py-5">
@@ -11,7 +11,7 @@
   <div class="row g-5">
 
     <div class="col-lg-7">
-      <img src="{{ exp.imagen }}" alt="{{ exp.nombre }}"
+      <img src="{{ Experiencia.imagen }}" alt="{{ Experiencia.nombre }}"
            class="img-fluid rounded-4 shadow-sm w-100 mb-4"
            style="max-height: 460px; object-fit: cover;">
 

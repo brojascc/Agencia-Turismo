@@ -1,5 +1,5 @@
-{% extends 'core/base.html' %} {% block titulo %}Agencia{% endblock %} {% block
-contenido %}
+{% extends 'core/base.html' %}
+{% block titulo %}Agencia{% endblock %}
 
 {% block contenido %}
 
@@ -44,5 +44,46 @@ contenido %}
     </div>
   </div>
 </div>
+
+<section class="container pb-5" aria-labelledby="experiencias-proximas">
+  <h2 id="experiencias-proximas" class="fw-bold mb-1">Experiencias próximas</h2>
+  <p class="text-body-secondary mb-4">Actividades programadas para los próximos 14 días y su pronóstico.</p>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for exp in Experiencias_proximas %}
+      <div class="col">
+        <article class="card h-100 border-0 shadow-sm rounded-4">
+          <div class="card-body d-flex flex-column">
+            <div class="mb-2">
+              {% for categoria in exp.categorias.all %}
+                <span class="badge rounded-pill text-bg-primary">{{ categoria.nombre }}</span>
+              {% endfor %}
+            </div>
+            <h3 class="h5 card-title fw-bold">{{ exp.nombre }}</h3>
+            <p class="text-body-secondary small mb-2">{{ exp.ubicacion }}</p>
+            <p class="small mb-3"><i class="bi bi-calendar-event"></i> {{ exp.fecha|date:"d M Y" }}</p>
+
+            {% if exp.pronostico %}
+              <div class="alert alert-info mb-3">
+                <strong>Pronóstico:</strong> {{ exp.pronostico.condicion }}<br>
+                Mín. {{ exp.pronostico.temperatura_minima }} °C · Máx. {{ exp.pronostico.temperatura_maxima }} °C
+              </div>
+            {% else %}
+              <p class="small text-body-secondary mb-3">Pronóstico no disponible para esta fecha.</p>
+            {% endif %}
+
+            <a href="{% url 'Experiencia_detalle' exp.pk %}" class="btn btn-primary mt-auto rounded-pill">
+              Ver detalle
+            </a>
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">No hay experiencias publicadas en los próximos 14 días.</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
 
 {% endblock %}

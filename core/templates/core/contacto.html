@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}
+{% block titulo %}Contacto{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+  <section class="mx-auto rounded-4 bg-body-tertiary px-4 py-5 text-center" style="max-width: 760px;">
+    <i class="bi bi-chat-dots-fill display-4 text-primary" aria-hidden="true"></i>
+    <h1 class="fw-bold mt-3">Contacto</h1>
+    <p class="lead text-body-secondary mt-3">
+      ¿Estás planificando tu próxima aventura? Explora nuestras experiencias y encuentra
+      información sobre fechas, ubicaciones y actividades.
+    </p>
+    <a href="{% url 'Experiencias' %}" class="btn btn-primary btn-lg rounded-pill mt-2">
+      Ver experiencias
+    </a>
+  </section>
+</div>
+{% endblock %}
