@@ -1,4 +1,5 @@
 from django.db import models
+from django.conf import settings
 
 # Create your models here.
 class Categoria(models.Model):
@@ -22,3 +23,10 @@ class Experiencia(models.Model):
 
     def __str__(self):
         return self.nombre
+
+class Reserva(models.Model):
+    cantidad = models.PositiveIntegerField(default=1)
+    estado = models.CharField(choices=[('confirmada', 'Confirmada'), ('cancelada', 'Cancelada')], default='confirmada', max_length=20)
+    fecha_reserva = models.DateTimeField(auto_now_add=True)
+    experiencia = models.ForeignKey(on_delete=models.CASCADE, related_name='reservas', to='core.experiencia')
+    usuario = models.ForeignKey(on_delete=models.CASCADE, related_name='reservas', to=settings.AUTH_USER_MODEL)

@@ -15,7 +15,6 @@ from .serializers import ExperienciaSerializer
 from .weather import get_weather_forecast
 
 # Create your views here.
-
 def Turismo(request):
     hoy = timezone.localdate()
     experiencias = list(
