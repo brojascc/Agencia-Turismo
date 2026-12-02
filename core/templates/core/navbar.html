@@ -35,6 +35,11 @@
       <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 gap-lg-3">
         {% if user.is_authenticated %}
           <span>Hola, {{ user.username }}</span>
+          {% if perms.auth.add_user %}
+            <a class="btn btn-outline-primary rounded-pill px-4" href="{% url 'admin:auth_user_add' %}">
+              <i class="bi bi-person-plus me-1"></i> Crear cuenta cliente
+            </a>
+          {% endif %}
           <form method="post" action="{% url 'logout' %}" style="display:inline">
             {% csrf_token %}
             <button class="btn btn-outline-secondary rounded-pill px-4" type="submit">Cerrar sesión</button>

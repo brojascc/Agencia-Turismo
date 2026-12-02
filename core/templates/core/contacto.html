@@ -3,16 +3,106 @@
 
 {% block contenido %}
 <div class="container py-5">
-  <section class="mx-auto rounded-4 bg-body-tertiary px-4 py-5 text-center" style="max-width: 760px;">
-    <i class="bi bi-chat-dots-fill display-4 text-primary" aria-hidden="true"></i>
-    <h1 class="fw-bold mt-3">Contacto</h1>
-    <p class="lead text-body-secondary mt-3">
-      ¿Estás planificando tu próxima aventura? Explora nuestras experiencias y encuentra
-      información sobre fechas, ubicaciones y actividades.
-    </p>
-    <a href="{% url 'Experiencias' %}" class="btn btn-primary btn-lg rounded-pill mt-2">
-      Ver experiencias
-    </a>
+  <section class="mx-auto" style="max-width: 960px;">
+    <header class="text-center mb-5">
+      <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary mb-3"
+            style="width: 3.5rem; height: 3.5rem;" aria-hidden="true">
+        <i class="bi bi-chat-dots fs-3"></i>
+      </span>
+      <h1 class="fw-bold">Hablemos de tu próximo viaje</h1>
+      <p class="text-body-secondary mb-0">
+        Nuestro equipo puede ayudarte a encontrar la experiencia ideal.
+      </p>
+    </header>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="card h-100 border-0 shadow-sm rounded-4">
+          <div class="card-body p-4 p-md-5">
+            <h2 class="h4 fw-bold mb-2">Contacta con nosotros</h2>
+            <p class="text-body-secondary mb-4">Elige el canal que te resulte más cómodo.</p>
+
+            <div class="d-grid gap-3">
+              <a href="mailto:contacto@agenciaturismo.cl"
+                 class="d-flex align-items-center gap-3 p-3 rounded-3 bg-body-tertiary text-body text-decoration-none">
+                <i class="bi bi-envelope fs-4 text-primary" aria-hidden="true"></i>
+                <span>
+                  <span class="d-block small text-body-secondary">Correo electrónico</span>
+                  <span class="fw-semibold">contacto@agenciaturismo.cl</span>
+                </span>
+              </a>
+              <a href="tel:+56226102040"
+                 class="d-flex align-items-center gap-3 p-3 rounded-3 bg-body-tertiary text-body text-decoration-none">
+                <i class="bi bi-telephone fs-4 text-primary" aria-hidden="true"></i>
+                <span>
+                  <span class="d-block small text-body-secondary">Teléfono</span>
+                  <span class="fw-semibold">+56 2 XXXX XXXX</span>
+                </span>
+              </a>
+              <a href="https://wa.me/56973518246" target="_blank" rel="noopener noreferrer"
+                 class="d-flex align-items-center gap-3 p-3 rounded-3 bg-body-tertiary text-body text-decoration-none">
+                <i class="bi bi-whatsapp fs-4 text-primary" aria-hidden="true"></i>
+                <span>
+                  <span class="d-block small text-body-secondary">WhatsApp</span>
+                  <span class="fw-semibold">+56 9 XXXX XXXX</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card h-100 border-0 bg-body-tertiary rounded-4">
+          <div class="card-body p-4 p-md-5">
+            <h2 class="h4 fw-bold mb-2">Síguenos</h2>
+            <p class="text-body-secondary mb-4">Ideas, destinos y novedades para tu próximo viaje.</p>
+
+            <div class="d-grid gap-3">
+              <a href="https://www.instagram.com/agenciaturismo.chile/" target="_blank" rel="noopener noreferrer"
+                 class="d-flex align-items-center justify-content-between p-3 rounded-3 bg-white text-body text-decoration-none">
+                <span class="d-flex align-items-center gap-3">
+                  <i class="bi bi-instagram fs-4 text-primary" aria-hidden="true"></i>
+                  <span>
+                    <span class="d-block fw-semibold">Instagram</span>
+                    <span class="small text-body-secondary">@agenciaturismo.chile</span>
+                  </span>
+                </span>
+                <i class="bi bi-arrow-up-right text-body-secondary" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.facebook.com/agenciaturismo.chile/" target="_blank" rel="noopener noreferrer"
+                 class="d-flex align-items-center justify-content-between p-3 rounded-3 bg-white text-body text-decoration-none">
+                <span class="d-flex align-items-center gap-3">
+                  <i class="bi bi-facebook fs-4 text-primary" aria-hidden="true"></i>
+                  <span>
+                    <span class="d-block fw-semibold">Facebook</span>
+                    <span class="small text-body-secondary">Agencia Turismo Chile</span>
+                  </span>
+                </span>
+                <i class="bi bi-arrow-up-right text-body-secondary" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.tiktok.com/@agenciaturismo.chile" target="_blank" rel="noopener noreferrer"
+                 class="d-flex align-items-center justify-content-between p-3 rounded-3 bg-white text-body text-decoration-none">
+                <span class="d-flex align-items-center gap-3">
+                  <i class="bi bi-tiktok fs-4 text-primary" aria-hidden="true"></i>
+                  <span>
+                    <span class="d-block fw-semibold">TikTok</span>
+                    <span class="small text-body-secondary">@agenciaturismo.chile</span>
+                  </span>
+                </span>
+                <i class="bi bi-arrow-up-right text-body-secondary" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="{% url 'Experiencias' %}" class="btn btn-primary rounded-pill px-4">
+        Ver experiencias
+      </a>
+    </div>
   </section>
 </div>
 {% endblock %}
