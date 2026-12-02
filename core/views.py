@@ -1,5 +1,17 @@
 from datetime import timedelta
 
+from django.db.models import (
+    Case,
+    F,
+    IntegerField,
+    OuterRef,
+    Q,
+    Subquery,
+    Sum,
+    Value,
+    When,
+)
+from django.db.models.functions import Coalesce, Greatest
 from django.shortcuts import get_object_or_404, render, redirect
 from django.utils import timezone
 from rest_framework.permissions import AllowAny
@@ -10,6 +22,7 @@ from rest_framework.views import APIView
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
+from .forms import FiltroExperienciasForm
 from .models import Experiencia, Reserva
 from .serializers import ExperienciaSerializer
 from .weather import get_weather_forecast
@@ -33,16 +46,78 @@ def Contacto(request):
     return render(request, 'core/contacto.html')
 
 def Experiencias(request):
-    Experiencias = Experiencia.objects.filter(estado_publicacion=True).prefetch_related("categorias")
+    hoy = timezone.localdate()
+    filtros = FiltroExperienciasForm(request.GET or None)
+    reservas_confirmadas = (
+        Reserva.objects.filter(
+            experiencia_id=OuterRef("pk"),
+            estado="confirmada",
+        )
+        .order_by()
+        .values("experiencia_id")
+        .annotate(total=Sum("cantidad"))
+        .values("total")[:1]
+    )
+    cupos_calculados = Greatest(
+        F("capacidad_max")
+        - Coalesce(
+            Subquery(reservas_confirmadas, output_field=IntegerField()),
+            Value(0),
+        ),
+        Value(0),
+        output_field=IntegerField(),
+    )
+    experiencias = (
+        Experiencia.objects.filter(estado_publicacion=True)
+        .annotate(
+            cupos_catalogo=Case(
+                When(fecha__gte=hoy, then=cupos_calculados),
+                default=Value(0),
+                output_field=IntegerField(),
+            )
+        )
+        .prefetch_related("categorias")
+        .order_by("fecha", "nombre")
+    )
 
-    data = {
-        'Experiencias': Experiencias,
-    }
-    return render(request, 'core/experiencias.html', data)
+    if filtros.is_valid():
+        criterios = filtros.cleaned_data
+        if criterios["q"]:
+            experiencias = experiencias.filter(
+                Q(nombre__icontains=criterios["q"])
+                | Q(descripcion__icontains=criterios["q"])
+                | Q(ubicacion__icontains=criterios["q"])
+            )
+        if criterios["categoria"]:
+            experiencias = experiencias.filter(categorias=criterios["categoria"])
+        if criterios["ubicacion"]:
+            experiencias = experiencias.filter(
+                ubicacion__icontains=criterios["ubicacion"]
+            )
+        if criterios["fecha"]:
+            experiencias = experiencias.filter(fecha=criterios["fecha"])
+        if criterios["disponibles"]:
+            experiencias = experiencias.filter(cupos_catalogo__gt=0)
+
+    return render(
+        request,
+        "core/experiencias.html",
+        {"Experiencias": experiencias, "Filtros": filtros, "hoy": hoy},
+    )
 
 def Experiencia_detalle(request, pk):
     experiencia = get_object_or_404(Experiencia, pk=pk, estado_publicacion=True)
-    return render(request, "core/experiencia_detalle.html", {"Experiencia": experiencia})
+    hoy = timezone.localdate()
+    pronostico = get_weather_forecast(experiencia, hoy=hoy)
+    return render(
+        request,
+        "core/experiencia_detalle.html",
+        {
+            "Experiencia": experiencia,
+            "Pronostico": pronostico,
+            "fecha_maxima_pronostico": hoy + timedelta(days=14),
+        },
+    )
 
 
 class ReadOnlyJSONAPIView(APIView):

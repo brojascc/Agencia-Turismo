@@ -7,6 +7,50 @@
   <h1 class="fw-bold mb-1">Experiencias</h1>
   <p class="text-body-secondary mb-4">Descubre Chile con nuestras experiencias guiadas.</p>
 
+  <form method="get" class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body p-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-6 col-lg-3">
+          <label for="{{ Filtros.q.id_for_label }}" class="form-label">Buscar</label>
+          {{ Filtros.q }}
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <label for="{{ Filtros.categoria.id_for_label }}" class="form-label">Categoría</label>
+          {{ Filtros.categoria }}
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <label for="{{ Filtros.ubicacion.id_for_label }}" class="form-label">Ubicación</label>
+          {{ Filtros.ubicacion }}
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <label for="{{ Filtros.fecha.id_for_label }}" class="form-label">Fecha</label>
+          {{ Filtros.fecha }}
+        </div>
+        <div class="col-lg-2 d-grid">
+          <button type="submit" class="btn btn-primary rounded-pill">
+            <i class="bi bi-funnel"></i> Filtrar
+          </button>
+        </div>
+        <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+          <div class="form-check">
+            {{ Filtros.disponibles }}
+            <label for="{{ Filtros.disponibles.id_for_label }}" class="form-check-label">
+              {{ Filtros.disponibles.label }}
+            </label>
+          </div>
+          <a href="{% url 'Experiencias' %}" class="small text-decoration-none">Limpiar filtros</a>
+        </div>
+        {% if Filtros.errors %}
+          <div class="col-12">
+            <div class="alert alert-danger mb-0" role="alert">
+              Revisa los filtros ingresados. {{ Filtros.errors }}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </form>
+
   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
     {% for exp in Experiencias %}
       <div class="col">
@@ -20,6 +64,21 @@
               {% for categoria in exp.categorias.all %}
                 <span class="badge rounded-pill text-bg-primary">{{ categoria.nombre }}</span>
               {% endfor %}
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              {% if exp.fecha < hoy %}
+                <span class="badge rounded-pill text-bg-light text-body-secondary">Finalizada</span>
+              {% else %}
+                <span class="badge rounded-pill text-bg-success">Próxima</span>
+                {% if exp.cupos_catalogo > 0 %}
+                  <span class="badge rounded-pill text-bg-light text-success border">
+                    {{ exp.cupos_catalogo }} cupos disponibles
+                  </span>
+                {% else %}
+                  <span class="badge rounded-pill text-bg-light text-danger border">Agotada</span>
+                {% endif %}
+              {% endif %}
             </div>
 
             <h5 class="card-title fw-bold">{{ exp.nombre }}</h5>
@@ -48,7 +107,10 @@
       </div>
     {% empty %}
       <div class="col-12">
-        <div class="alert alert-info text-center">Aún no hay experiencias publicadas.</div>
+        <div class="alert alert-info text-center">
+          No hay experiencias que coincidan con los filtros.
+          <a href="{% url 'Experiencias' %}" class="alert-link">Ver todas</a>
+        </div>
       </div>
     {% endfor %}
   </div>
