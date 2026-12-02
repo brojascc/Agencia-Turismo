@@ -1,0 +1,52 @@
+{% extends "core/base.html" %}
+
+{% block titulo %}Mis Reservas{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+  <h1 class="fw-bold mb-4">Mis reservas</h1>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Experiencia</th>
+          <th>Fecha</th>
+          <th>Participantes</th>
+          <th>Total</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reservas %}
+        <tr>
+          <td><a href="{% url 'Experiencia_detalle' r.experiencia.pk %}">{{ r.experiencia.nombre }}</a></td>
+          <td>{{ r.experiencia.fecha|date:"d M Y" }}</td>
+          <td>{{ r.cantidad }}</td>
+          <td>${{ r.costo_total|floatformat:"0g" }}</td>
+          <td>
+            <span class="badge text-bg-{% if r.estado == 'confirmada' %}success{% else %}secondary{% endif %}">
+              {{ r.get_estado_display }}
+            </span>
+          </td>
+          <td>
+            {% if r.estado == 'confirmada' %}
+            <form method="post" action="{% url 'Cancelar_reserva' r.pk %}"
+                  onsubmit="return confirm('¿Cancelar esta reserva?');">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-danger" type="submit">Cancelar</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-body-secondary">Aún no tienes reservas.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
