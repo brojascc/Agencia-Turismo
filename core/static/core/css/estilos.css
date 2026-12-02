@@ -154,6 +154,13 @@ p { max-width: 70ch; }
   --bs-btn-active-border-color: var(--tur-pacifico-oscuro);
 }
 
+:root { --tur-navbar-alto: 4.5rem; }
+.navbar { z-index: 1030; }
+.sticky-lg-top {
+  top: calc(var(--tur-navbar-alto) + 1rem);
+  z-index: 1000;
+}
+
 .card {
   --bs-card-border-color: var(--bs-border-color);
   --bs-card-border-radius: var(--bs-border-radius-lg);
