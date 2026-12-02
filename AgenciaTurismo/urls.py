@@ -26,4 +26,8 @@ urlpatterns = [
     path('contacto/', views.Contacto, name='Contacto'),
     path('experiencias/', views.Experiencias, name='Experiencias'),
     path("experiencias/<int:pk>/", views.Experiencia_detalle, name="Experiencia_detalle"),
+    path('experiencias/<int:pk>/reservar/', views.reservar_experiencia, name='Reservar_experiencia'),
+    path("mis-reservas/", views.Mis_reservas, name="Mis_reservas"),
+    path("reservas/<int:pk>/cancelar/", views.cancelar_reserva, name="Cancelar_reserva")
+    
 ]
