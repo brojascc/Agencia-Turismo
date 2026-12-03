@@ -227,3 +227,61 @@ footer a { color: var(--tur-pacifico); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+.footer-sitio {
+  background-color: #0f2a4a;
+  color: #cbd5e1;
+}
+
+.footer-marca {
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-marca i {
+  color: #60a5fa;
+}
+
+.footer-titulo {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.footer-texto {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.footer-enlace {
+  display: inline-block;
+  padding: 0.2rem 0;
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.footer-enlace:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-enlace:focus-visible,
+.footer-marca:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.footer-linea {
+  border-color: rgba(255, 255, 255, 0.2);
+  opacity: 1;
+}
+
+.footer-copy {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}

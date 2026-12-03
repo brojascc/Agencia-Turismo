@@ -1,16 +1,39 @@
-<div class="container">
-  <footer class="py-3 my-4">
-    <ul class="nav justify-content-center border-bottom pb-3 mb-3">
-      <li class="nav-item">
-        <a href="#" class="nav-link px-2 text-body-secondary">Ofertas</a>
-      </li>
-      <li class="nav-item">
-        <a href="#" class="nav-link px-2 text-body-secondary">Preguntas</a>
-      </li>
-      <li class="nav-item">
-        <a href="#" class="nav-link px-2 text-body-secondary">Sobre Nosotros</a>
-      </li>
-    </ul>
-    <p class="text-center text-body-secondary">© 2026 Agencia Turismo</p>
-  </footer>
-</div>
+<footer class="footer-sitio mt-5">
+  <div class="container py-4">
+    <div class="row gy-4 align-items-start">
+
+      <div class="col-md-5">
+        <a class="footer-marca d-inline-flex align-items-center gap-2" href="{% url 'Turismo' %}">
+          <i class="bi bi-compass-fill" aria-hidden="true"></i>
+          <span>Turismo</span>
+        </a>
+        <p class="footer-texto mt-2 mb-0">
+          Experiencias turísticas guiadas por Chile. Explora, reserva y planifica con el pronóstico del tiempo.
+        </p>
+      </div>
+
+      <nav class="col-6 col-md-3" aria-label="Navegación del pie de página">
+        <h2 class="footer-titulo">Explorar</h2>
+        <ul class="list-unstyled mb-0">
+          <li><a class="footer-enlace" href="{% url 'Turismo' %}">Inicio</a></li>
+          <li><a class="footer-enlace" href="{% url 'Experiencias' %}">Experiencias</a></li>
+          <li><a class="footer-enlace" href="{% url 'Contacto' %}">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="col-6 col-md-4">
+        <h2 class="footer-titulo">Tu cuenta</h2>
+        <ul class="list-unstyled mb-0">
+          {% if user.is_authenticated %}
+            <li><a class="footer-enlace" href="{% url 'Mis_reservas' %}">Mis reservas</a></li>
+          {% else %}
+            <li><span class="footer-texto">Inicia sesión para reservar</span></li>
+          {% endif %}
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="footer-linea">
+  </div>
+</footer>
